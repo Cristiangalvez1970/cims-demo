@@ -1,0 +1,22 @@
+# Env files
+cims-api/.env
+cims-frontend/.env.local
+.env
+
+# Build artifacts
+cims-frontend/dist/
+cims-api/cims-api
+
+# Generated
+cims-frontend/src/routeTree.gen.ts
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+cims-frontend/node_modules/
+
+# Go
+cims-api/tmp/

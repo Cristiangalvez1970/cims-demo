@@ -1,0 +1,35 @@
+services:
+  frontend:
+    build:
+      context: ./cims-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+    networks:
+      - cims-net
+
+  api:
+    build:
+      context: ./cims-api
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      ENV: "development"
+      ALLOWED_ORIGINS: "http://localhost:3000,http://localhost:5173"
+      LOG_LEVEL: "debug"
+      VERSION: "1.0.0-demo"
+    networks:
+      - cims-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  cims-net:
+    driver: bridge

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dig cims-demo.mquest.cl @ns1.afraid.org +short)",
+      "Bash(cat /opt/cims-demo/.vscode/*.json)",
+      "Bash(cat /opt/cims-demo/.claude/*.json)",
+      "Bash(npx tsc:*)"
+    ]
+  }
+}

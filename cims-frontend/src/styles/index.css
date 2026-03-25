@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./sidebar.css";
+
+@theme {
+  --color-navy:   var(--navy);
+  --color-gold:   var(--gold);
+  --color-bg:     var(--bg);
+  --color-danger: var(--danger);
+  --color-warning:var(--warning);
+  --color-success:var(--success);
+  --color-info:   var(--info);
+}

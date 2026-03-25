@@ -1,0 +1,13 @@
+# Build output
+tmp/
+bin/
+
+# Air log
+build-errors.log
+
+# Env
+.env
+.env.local
+
+# OS
+.DS_Store

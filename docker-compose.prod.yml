@@ -1,0 +1,35 @@
+services:
+  frontend:
+    build:
+      context: ./cims-frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=https://cims-demo.mquest.cl/api
+    restart: unless-stopped
+    ports:
+      - "4080:80"
+    depends_on:
+      api:
+        condition: service_started
+    networks:
+      - cims-net
+
+  api:
+    build:
+      context: ./cims-api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8090:8080"
+    environment:
+      PORT: "8080"
+      ENV: "production"
+      ALLOWED_ORIGINS: "https://cims-demo.mquest.cl"
+      LOG_LEVEL: "info"
+      VERSION: "1.0.0-demo"
+    networks:
+      - cims-net
+
+networks:
+  cims-net:
+    driver: bridge

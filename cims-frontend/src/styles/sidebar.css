@@ -1,0 +1,114 @@
+/* ── Sidebar container ────────────────────────────────────── */
+.sidebar {
+  background-color: var(--navy);
+  width: 228px;
+  min-width: 228px;
+  transition: width 0.22s ease, min-width 0.22s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.sidebar[data-collapsed="true"] {
+  width: 52px;
+  min-width: 52px;
+}
+
+/* ── Labels y badges (ocultos al colapsar) ────────────────── */
+.sb-label {
+  transition: opacity 0.15s ease, width 0.15s ease;
+  opacity: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  flex: 1;
+}
+
+.sidebar[data-collapsed="true"] .sb-label {
+  opacity: 0;
+  width: 0;
+  pointer-events: none;
+}
+
+.sb-badge {
+  transition: opacity 0.15s ease;
+}
+
+.sidebar[data-collapsed="true"] .sb-badge {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Section labels ───────────────────────────────────────── */
+.sb-section-label {
+  transition: opacity 0.15s ease, height 0.15s ease;
+  overflow: hidden;
+}
+
+.sidebar[data-collapsed="true"] .sb-section-label {
+  opacity: 0;
+  height: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* ── Nav children (grupos colapsables) ───────────────────── */
+.nav-children {
+  overflow: hidden;
+  transition: max-height 0.22s ease;
+  max-height: 0;
+}
+
+.nav-children[data-open="true"] {
+  max-height: 300px;
+}
+
+.sidebar[data-collapsed="true"] .nav-children {
+  max-height: 0 !important;
+}
+
+/* ── Chevron ──────────────────────────────────────────────── */
+.chevron-icon {
+  transition: transform 0.22s ease;
+  flex-shrink: 0;
+}
+
+.chevron-icon[data-open="true"] {
+  transform: rotate(90deg);
+}
+
+/* ── Item activo ──────────────────────────────────────────── */
+.nav-item-active {
+  background-color: rgba(245, 166, 35, 0.12) !important;
+  color: var(--gold) !important;
+}
+
+.nav-item-active svg {
+  color: var(--gold);
+}
+
+/* ── Grupo con hijo activo ────────────────────────────────── */
+.nav-group-active-trail > .nav-group-header {
+  color: var(--gold);
+}
+
+/* ── Scrollbar del nav ────────────────────────────────────── */
+.sb-nav-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.sb-nav-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sb-nav-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sb-nav-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
